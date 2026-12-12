@@ -75,6 +75,23 @@ export async function getMissedDay(today) {
   return unopened[0] ?? null
 }
 
+// ---- mio_note: a note Mio brings to the top of the page ----
+
+/**
+ * The note Mio is carrying, if one is switched on: { message, phone }, or
+ * null when there's none. Visitors can only read the table; the note is
+ * switched on and off in the database itself.
+ */
+export async function getMioNote() {
+  const { data, error } = await supabase
+    .from('mio_note')
+    .select('message, phone')
+    .eq('active', true)
+    .maybeSingle()
+  if (error) throw error
+  return data?.message ? data : null
+}
+
 // ---- collected_treasures: what's actually been opened + saved ----
 
 export async function getCollectedTreasure(date) {

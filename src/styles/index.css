@@ -256,6 +256,57 @@ label {
   overflow-wrap: anywhere;
 }
 
+/* ---------- a note Mio brings (see MioNote.jsx) ---------- */
+
+.mio-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 44ch;
+  margin: 0 auto 20px;
+  padding: 16px 20px 18px;
+  text-align: center;
+  background: #fffaf2;
+  border: 1px solid var(--parchment-edge);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px var(--shadow);
+  animation: mio-note-in 0.5s ease-out both;
+}
+
+.mio-note__from {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--caramel-deep);
+}
+
+.mio-note__message {
+  margin: 0;
+  color: var(--mocha);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mio-note__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+@keyframes mio-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- nav ---------- */
 
 .nav-tabs {

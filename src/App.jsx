@@ -6,6 +6,7 @@ import LaterView from './components/LaterView'
 import PlanAheadView from './components/PlanAheadView'
 import PasscodeGate from './components/PasscodeGate'
 import PawTrail from './components/PawTrail'
+import MioNote from './components/MioNote'
 import { supabaseConfigured } from './lib/supabaseClient'
 import { useAdminAccess } from './lib/adminAccess'
 
@@ -61,6 +62,7 @@ export default function App() {
         </main>
       ) : (
         <>
+          <MioNote />
           <NavTabs current={tab} onChange={setTab} />
           <main className="app-main">
             {tab === 'today' && <TodayView />}
