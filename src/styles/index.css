@@ -256,6 +256,166 @@ label {
   overflow-wrap: anywhere;
 }
 
+/* ---------- a note Mio brings (see MioNote.jsx) ---------- */
+
+.mio-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 44ch;
+  margin: 0 auto 20px;
+  padding: 16px 20px 18px;
+  text-align: center;
+  background: #fffaf2;
+  border: 1px solid var(--parchment-edge);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px var(--shadow);
+  animation: mio-note-in 0.5s ease-out both;
+}
+
+.mio-note__from {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--caramel-deep);
+}
+
+.mio-note__message {
+  margin: 0;
+  color: var(--mocha);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mio-note__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.sad-mio {
+  width: 96px;
+  height: auto;
+  overflow: visible;
+}
+
+.sad-mio__fur {
+  fill: var(--caramel);
+  stroke: var(--mocha);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sad-mio__tail {
+  fill: none;
+  stroke: var(--mocha);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.sad-mio__tail-fur {
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.sad-mio__ear-inner {
+  fill: var(--dusty-rose);
+}
+
+.sad-mio__eye {
+  fill: var(--mocha);
+}
+
+.sad-mio__nose {
+  fill: var(--dusty-rose);
+  stroke: var(--mocha);
+  stroke-width: 1;
+}
+
+.sad-mio__line {
+  fill: none;
+  stroke: var(--mocha);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.sad-mio__whisker {
+  fill: none;
+  stroke: var(--mocha);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.sad-mio__envelope {
+  fill: #fffaf2;
+  stroke: var(--mocha);
+  stroke-width: 1.6;
+}
+
+.sad-mio__flap {
+  fill: none;
+  stroke: var(--mocha);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.sad-mio__heart {
+  fill: var(--dusty-rose);
+}
+
+/* One tear, rolling down and fading, then again. */
+.sad-mio__tear {
+  fill: #a8d2ee;
+  stroke: #6f9fc4;
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sad-mio-tear 3.2s ease-in 0.6s infinite;
+}
+
+@keyframes sad-mio-tear {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(7px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A still tear instead of a rolling one. */
+  .sad-mio__tear {
+    animation: none;
+  }
+}
+
+@keyframes mio-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- nav ---------- */
 
 .nav-tabs {
